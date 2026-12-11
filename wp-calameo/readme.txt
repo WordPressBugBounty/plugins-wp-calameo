@@ -1,9 +1,12 @@
 ﻿=== WP Calameo ===
 Contributors: calameo, Sevanova
 Tags: embed, calameo, publication, widget, document
-Requires at least: 2.1
-Tested up to: 6.4.3
-Stable tag: 2.1.8
+Requires at least: 3.6
+Tested up to: 7.2
+Requires PHP: 5.6
+Stable tag: 2.1.9
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 This plugin allows to embed Calaméo publications in blog posts. Copy the WordPress embed code and paste it into your post.
 
@@ -11,7 +14,7 @@ This plugin allows to embed Calaméo publications in blog posts. Copy the WordPr
 
 This plugin allows to embed Calaméo publications in blog posts. Simply copy the WordPress embed code provided by Calaméo and paste it into your post.
 
-[http://www.calameo.com](http://www.calameo.com)
+[https://www.calameo.com](https://www.calameo.com)
 
 == Installation ==
 
@@ -21,11 +24,25 @@ This section describes how to install the plugin and get it working.
 1. Activate the plugin through the 'Plugins' menu in WordPress
 1. Copy the WordPress embed code provided by calameo.com and paste it in your post
 
+== Screenshots ==
+
+1. Paste the Calaméo shortcode in a Shortcode block of the block editor.
+2. The publication embedded in a post.
+3. A publication embedded in mini mode (`mode=mini`).
+
 == Frequently Asked Questions ==
 
-Have questions or feedback? Please check our [support community](http://getsatisfaction.com/calameo).
+Have questions or feedback? Please use the [plugin support forum](https://wordpress.org/support/plugin/wp-calameo/).
 
 == Changelog ==
+
+= 2.1.9 =
+* [Check] Plugin works with WordPress 7.2 and PHP 8.4
+* [Security] Width and height parameters are now validated
+* [Security] Parameters are URL-encoded in the viewer and publication links
+* [Bugfix] The viewer is now always loaded over HTTPS (it did not load on HTTP-only sites)
+* [Change] Links to calameo.com now use HTTPS
+* [Change] Updated plugin headers (minimum versions, license)
 
 = 2.1.8 =
 * [Bugfix] Fixed XSS security issue

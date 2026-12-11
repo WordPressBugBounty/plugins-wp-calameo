@@ -2,12 +2,17 @@
 /*
 Plugin Name: WP Calameo
 Description: Embed Calameo publications & miniCalameo in a shortcode
-Version: 2.1.8
+Version: 2.1.9
+Requires at least: 3.6
+Requires PHP: 5.6
 Author: Calameo
+Author URI: https://www.calameo.com
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 /*
-Copyright 2009-2023 Calameo  (email : contact@calameo.com)
+Copyright 2009-2026 Calameo  (email : contact@calameo.com)
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -23,6 +28,10 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 class WP_Calameo {
 	public function __construct() {
@@ -83,17 +92,17 @@ class WP_Calameo {
 		}
 
 		// Prepare viewer and link URLs
-		$book_url    = 'http://calameo.com/books/' . $attributes['code'] . ( ! empty( $attributes['authid'] ) ? '?authid=' . $attributes['authid'] : '' );
-		$home_url    = 'http://calameo.com';
-		$publish_url = 'http://calameo.com/upload';
-		$browse_url  = 'http://calameo.com/browse/weekly/?o=7&w=DESC';
-		$viewer_url  = '//v.calameo.com/';
+		$book_url    = 'https://calameo.com/books/' . rawurlencode( $attributes['code'] ) . ( ! empty( $attributes['authid'] ) ? '?authid=' . rawurlencode( $attributes['authid'] ) : '' );
+		$home_url    = 'https://calameo.com';
+		$publish_url = 'https://calameo.com/upload';
+		$browse_url  = 'https://calameo.com/browse/weekly/?o=7&w=DESC';
+		$viewer_url  = 'https://v.calameo.com/';
 
 		// Preparing Flashvars
-		$flashvars  = 'bkcode=' . $attributes['code'];
-		$flashvars .= '&amp;language=' . $attributes['lang'];
-		$flashvars .= '&amp;page=' . $attributes['page'];
-		$flashvars .= '&amp;showsharemenu=' . $attributes['showsharemenu'];
+		$flashvars  = 'bkcode=' . rawurlencode( $attributes['code'] );
+		$flashvars .= '&amp;language=' . rawurlencode( $attributes['lang'] );
+		$flashvars .= '&amp;page=' . rawurlencode( $attributes['page'] );
+		$flashvars .= '&amp;showsharemenu=' . rawurlencode( $attributes['showsharemenu'] );
 
 		switch ( $attributes['mode'] ) {
 			case 'mini':
@@ -129,7 +138,7 @@ class WP_Calameo {
 			case 'viewer':
 				$flashvars .= '&amp;mode=viewer';
 				if ( ! empty( $attributes['mobiledirect'] ) ) {
-					$flashvars .= '&amp;mobiledirect=' . $attributes['mobiledirect'];
+					$flashvars .= '&amp;mobiledirect=' . rawurlencode( $attributes['mobiledirect'] );
 				}
 			default:
 				if ( empty( $attributes['width'] ) ) {
@@ -143,52 +152,55 @@ class WP_Calameo {
 		}
 
 		if ( ! empty( $attributes['authid'] ) ) {
-			$flashvars .= '&amp;authid=' . $attributes['authid'];
+			$flashvars .= '&amp;authid=' . rawurlencode( $attributes['authid'] );
 		}
 		if ( ! empty( $attributes['view'] ) ) {
-			$flashvars .= '&amp;view=' . $attributes['view'];
+			$flashvars .= '&amp;view=' . rawurlencode( $attributes['view'] );
 		}
 		if ( ! empty( $attributes['wmode'] ) ) {
-			$flashvars .= '&amp;wmode=' . $attributes['wmode'];
+			$flashvars .= '&amp;wmode=' . rawurlencode( $attributes['wmode'] );
 		}
 		if ( ! empty( $attributes['allowminiskin'] ) ) {
-			$flashvars .= '&amp;allowminiskin=' . $attributes['allowminiskin'];
+			$flashvars .= '&amp;allowminiskin=' . rawurlencode( $attributes['allowminiskin'] );
 		}
 		if ( ! empty( $attributes['skinurl'] ) ) {
-			$flashvars .= '&amp;skinurl=' . $attributes['skinurl'];
+			$flashvars .= '&amp;skinurl=' . rawurlencode( $attributes['skinurl'] );
 		}
 		if ( ! empty( $attributes['styleurl'] ) ) {
-			$flashvars .= '&amp;styleurl=' . $attributes['styleurl'];
+			$flashvars .= '&amp;styleurl=' . rawurlencode( $attributes['styleurl'] );
 		}
 		if ( ! empty( $attributes['shareurl'] ) ) {
-			$flashvars .= '&amp;shareurl=' . $attributes['shareurl'];
+			$flashvars .= '&amp;shareurl=' . rawurlencode( $attributes['shareurl'] );
 		}
 		if ( ! empty( $attributes['locales'] ) ) {
-			$flashvars .= '&amp;locales=' . $attributes['locales'];
+			$flashvars .= '&amp;locales=' . rawurlencode( $attributes['locales'] );
 		}
 		if ( ! empty( $attributes['volume'] ) ) {
-			$flashvars .= '&amp;volume=' . $attributes['volume'];
+			$flashvars .= '&amp;volume=' . rawurlencode( $attributes['volume'] );
 		}
 		if ( ! empty( $attributes['pagefxopacity'] ) ) {
-			$flashvars .= '&amp;pagefxopacity=' . $attributes['pagefxopacity'];
+			$flashvars .= '&amp;pagefxopacity=' . rawurlencode( $attributes['pagefxopacity'] );
 		}
 		if ( ! empty( $attributes['pagefxopacityonzoom'] ) ) {
-			$flashvars .= '&amp;pagefxopacityonzoom=' . $attributes['pagefxopacityonzoom'];
+			$flashvars .= '&amp;pagefxopacityonzoom=' . rawurlencode( $attributes['pagefxopacityonzoom'] );
 		}
 		if ( ! empty( $attributes['ip'] ) ) {
-			$flashvars .= '&amp;ip=' . $attributes['ip'];
+			$flashvars .= '&amp;ip=' . rawurlencode( $attributes['ip'] );
 		}
 		if ( ! empty( $attributes['apikey'] ) ) {
-			$flashvars .= '&amp;apikey=' . $attributes['apikey'];
+			$flashvars .= '&amp;apikey=' . rawurlencode( $attributes['apikey'] );
 		}
 		if ( ! empty( $attributes['expires'] ) ) {
-			$flashvars .= '&amp;expires=' . $attributes['expires'];
+			$flashvars .= '&amp;expires=' . rawurlencode( $attributes['expires'] );
 		}
 		if ( ! empty( $attributes['signature'] ) ) {
-			$flashvars .= '&amp;signature=' . $attributes['signature'];
+			$flashvars .= '&amp;signature=' . rawurlencode( $attributes['signature'] );
 		}
-		// Sizes and units
-		$attributes['widthUnit']  = ( strpos( $attributes['width'], '%' ) ) ? '' : 'px';
+		// Sizes and units: only accept a number, optionally followed by "px" or "%"
+		$attributes['width']  = $this->sanitize_size( $attributes['width'], '100%' );
+		$attributes['height'] = $this->sanitize_size( $attributes['height'], '400' );
+
+		$attributes['widthUnit'] = ( strpos( $attributes['width'], '%' ) ) ? '' : 'px';
 		$attributes['heightUnit'] = ( strpos( $attributes['height'], '%' ) ) ? '' : 'px';
 
 		// Generate HTML embed code
@@ -215,6 +227,16 @@ class WP_Calameo {
 		$html .= '</div>';
 
 		return $html;
+	}
+
+	private function sanitize_size( $value, $fallback ) {
+		$value = trim( (string) $value );
+
+		if ( preg_match( '/^(\d+(?:\.\d+)?)\s*(px|%)?$/i', $value, $matches ) ) {
+			return $matches[1] . ( isset( $matches[2] ) && '%' === $matches[2] ? '%' : '' );
+		}
+
+		return $fallback;
 	}
 }
 
